@@ -1,0 +1,14 @@
+name: postgres-to-s3
+
+source:
+  type: postgres
+  connection: source_db
+
+destination:
+  type: s3
+  bucket: s3_data
+
+execution:
+  batch_size: 1000
+  retries: 3
+  timeout_seconds: 300
